@@ -1,0 +1,37 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "Cache-Control": "max-age=0, private, must-revalidate",
+    "Content-Type": "application/json; charset=utf-8",
+    "Date": "Thu, 13 Aug 2026 16:16:09 GMT",
+    "ETag": "W/\"120140f0024960a690a9952543260704\"",
+    "Server": "nginx",
+    "Status": "200 OK",
+    "Temp-Header": "9-511326-65-1786637769.456-api.browserstack.com",
+    "Vary": "Origin",
+    "X-Powered-By": "Phusion Passenger",
+    "X-Request-Id": "9e05df1d-c7da-4c2e-ae47-c0191b5da7d5",
+    "X-Runtime": "0.436071",
+    "X-UA-Compatible": "IE=Edge,chrome=1",
+    "Content-Length": "397",
+    "Connection": "keep-alive"
+  },
+  "body": {
+    "automation_session": {
+      "hashed_id": "d0dc5b1ef320a94ff8458c94ae073bd16dce4c2f",
+      "name": "Mobile.Login Cadastro",
+      "status": "passed",
+      "os": "android",
+      "os_version": "13.0",
+      "browser": null,
+      "browser_version": "app",
+      "device": "Google Pixel 7",
+      "duration": null,
+      "reason": "Mobile.Login Cadastro",
+      "build_name": "BUILD_INFO",
+      "project_name": "Carrefour Robot",
+      "build_hashed_id": "4f77b1ff68842ab7eca8a94aaa6f15cf9fbaf124"
+    }
+  }
+}

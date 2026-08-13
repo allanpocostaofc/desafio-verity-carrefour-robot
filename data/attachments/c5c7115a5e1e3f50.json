@@ -1,0 +1,17 @@
+{
+  "method": "PUT",
+  "url": "https://api-cloud.browserstack.com/app-automate/sessions/d0dc5b1ef320a94ff8458c94ae073bd16dce4c2f.json",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "55",
+    "Content-Type": "application/json",
+    "Authorization": "***MASKED***"
+  },
+  "body": {
+    "status": "passed",
+    "reason": "Mobile.Login Cadastro"
+  }
+}
