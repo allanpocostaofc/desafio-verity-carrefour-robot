@@ -1,0 +1,107 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "5553e91d3a615453735bb2ce5bc73fa4",
+    "date": "Thu, 13 Aug 2026 15:29:53 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "2914"
+  },
+  "body": {
+    "quantidade": 12,
+    "usuarios": [
+      {
+        "nome": "Fulano da Silva",
+        "email": "fulano@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "0uxuPY0cbmQhpEz1"
+      },
+      {
+        "nome": "Dominic Toretto",
+        "email": "dominic@qa.com.br",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1NHQrbRV49KsbUWH"
+      },
+      {
+        "administrador": "false",
+        "email": "qa.boundary+951e6263b4414bdab5c2404d90cbc379@qa.com",
+        "nome": "Usuario de fronteira",
+        "password": "***MASKED***",
+        "_id": "1kJguZbn6VZxw8TI"
+      },
+      {
+        "nome": "Customer benchunxw89xh",
+        "email": "custbenchunxw89xh@qa.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "3shelp69KBHtJ20u"
+      },
+      {
+        "nome": "Ref Buyer f6ed55",
+        "email": "qa.0f6ed55112c71758.zz@example.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "5ZPhXrpGXY3KwhC7"
+      },
+      {
+        "administrador": "false",
+        "email": "qa.serverest+780650bc66184eda9c29f2a2d5718f1d@qa.com",
+        "nome": "Usuario QA ServeRest",
+        "password": "***MASKED***",
+        "_id": "BZfndNJe0XjPxIKB"
+      },
+      {
+        "nome": "Ref Buyer 408b66",
+        "email": "qa.0408b66ac341cd21.zz@example.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "DC1WlwpyugYD2Btd"
+      },
+      {
+        "administrador": "false",
+        "email": "qa.serverest+4efbf2c5974644a99a9d8c48ec0ce79c@qa.com",
+        "nome": "Usuario QA ServeRest",
+        "password": "***MASKED***",
+        "_id": "DvaZWtd3yK5D1uD3"
+      },
+      {
+        "nome": "Ref Buyer c61d49",
+        "email": "qa.0c61d495a52354f6.zz@example.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "NH2gzyLNhrYaZfLk"
+      },
+      {
+        "nome": "Customer benchqmqlsrpr",
+        "email": "custbenchqmqlsrpr@qa.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "gDlUrYW2pE8yNOAR"
+      },
+      {
+        "nome": "Cust rflwfrixdkk",
+        "email": "custrflwfrixdkk@qa.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "qR60Fnx0Ihtq8gxk"
+      },
+      {
+        "nome": "Gustavo Machado QA",
+        "email": "qa-gesmachado-tester@qa-tester.com.br",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "z41UU8YTK19znSEL"
+      }
+    ]
+  }
+}
