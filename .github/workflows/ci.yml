@@ -78,12 +78,19 @@ jobs:
           TEST_ENVIRONMENT: ci
           BASE_URL: https://serverest.dev
 
+      - name: Compress Allure results
+        if: always()
+        run: |
+          if [ -d allure-results-api ]; then
+            tar -czf allure-results-api.tar.gz -C allure-results-api .
+          fi
+
       - name: Upload API Allure results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-results-api
-          path: allure-results-api/
+          path: allure-results-api.tar.gz
           if-no-files-found: warn
           retention-days: 30
 
@@ -91,6 +98,9 @@ jobs:
     needs: setup
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Download APK from release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -184,12 +194,19 @@ jobs:
           APP_FILE: ${{ env.APK_FILENAME }}
           APPIUM_SERVER: http://127.0.0.1:4723
 
+      - name: Compress mobile Allure results
+        if: always()
+        run: |
+          if [ -d allure-results-mobile ]; then
+            tar -czf allure-results-mobile.tar.gz -C allure-results-mobile .
+          fi
+
       - name: Upload mobile Allure results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-results-mobile
-          path: allure-results-mobile/
+          path: allure-results-mobile.tar.gz
           if-no-files-found: warn
           retention-days: 30
 
@@ -207,6 +224,9 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Download API Allure results
         uses: actions/download-artifact@v4
         with:
@@ -224,11 +244,11 @@ jobs:
       - name: Consolidate Allure results
         run: |
           mkdir -p allure-results
-          if [ -d allure-results-api ]; then
-            cp -r allure-results-api/* allure-results/ 2>/dev/null || true
+          if [ -f allure-results-api/allure-results-api.tar.gz ]; then
+            tar -xzf allure-results-api/allure-results-api.tar.gz -C allure-results
           fi
-          if [ -d allure-results-mobile ]; then
-            cp -r allure-results-mobile/* allure-results/ 2>/dev/null || true
+          if [ -f allure-results-mobile/allure-results-mobile.tar.gz ]; then
+            tar -xzf allure-results-mobile/allure-results-mobile.tar.gz -C allure-results
           fi
 
       - name: Sanitize consolidated results
