@@ -55,11 +55,13 @@ Coloque o arquivo `.apk` em `apps/android/`. Para iOS, coloque o `.app` ou `.app
 
 ## Como Executar os Testes de API
 
-Execute os testes de API direcionando os artefatos para `results/`:
+Execute os testes de API direcionando os artefatos para `results/` e os dados do Allure para `allure-results/`:
 
 ```bash
-robot --outputdir results tests/api
+robot --listener libs/AllureRequestsMasking.py --listener allure_robotframework:allure-results --outputdir results tests/api
 ```
+
+O listener `libs/AllureRequestsMasking.py` mascara token, senha e cabeçalho de autorização antes de qualquer anexo ou log, e anexa corpo de requisição e resposta aos casos de API. O listener `allure_robotframework:allure-results` grava os resultados do Allure na pasta dedicada na raiz.
 
 As credenciais não devem ser gravadas no código ou nos arquivos versionados. Elas devem ser fornecidas por variáveis de ambiente e consumidas pela configuração da execução.
 
@@ -68,14 +70,16 @@ As credenciais não devem ser gravadas no código ou nos arquivos versionados. E
 Para Android:
 
 ```bash
-robot --variable PLATFORM:android --variable APP_FILE:nome-do-app.apk tests/mobile
+robot --variable PLATFORM:android --variable APP_FILE:nome-do-app.apk --listener libs/AllureRequestsMasking.py --listener allure_robotframework:allure-results --outputdir results tests/mobile
 ```
 
 Para iOS:
 
 ```bash
-robot --variable PLATFORM:ios --variable APP_FILE:nome-do-app.app.zip tests/mobile
+robot --variable PLATFORM:ios --variable APP_FILE:nome-do-app.app.zip --listener libs/AllureRequestsMasking.py --listener allure_robotframework:allure-results --outputdir results tests/mobile
 ```
+
+Em ambas as plataformas, o screenshot de falha capturado no teardown é anexado automaticamente ao caso correspondente no relatório.
 
 ## Estrutura de Camadas e Decisões SOLID
 
@@ -110,9 +114,24 @@ Cada caso de teste recebe uma tag no formato correspondente à técnica aplicada
 
 ## Relatórios
 
-A pasta `results/` contém os artefatos padrão do Robot Framework: `output.xml`, `log.html` e `report.html`. O plugin `allure-robotframework` pode gerar dados de execução na pasta `allure-results/`.
+A pasta `results/` contém os artefatos padrão do Robot Framework: `output.xml`, `log.html` e `report.html`. O listener `allure_robotframework` grava os dados de execução na pasta `allure-results/` na raiz.
 
-Com o Allure CLI instalado, gere o relatório com:
+Depois de executar as suites e antes de gerar o relatório, sanitize os resultados e escreva os metadados de ambiente e as categorias de falha na pasta de resultados:
+
+```bash
+python config/allure_sanitize.py
+python config/allure_environment.py
+```
+
+O script `config/allure_sanitize.py` percorre os arquivos de `allure-results/` e mascara qualquer token, senha ou cabeçalho de autorização que tenha sido materializado como massa de teste nos passos, garantindo que nenhuma credencial apareça nos anexos ou nos passos do relatório.
+
+O script `config/allure_environment.py` gera `allure-results/environment.properties` com o ambiente, a URL base da API, a plataforma mobile, a versão do Robot Framework e das bibliotecas, todos resolvidos dinamicamente a partir de variáveis de ambiente e dos pacotes instalados, sem valores fixos. Ele também copia `config/categories.json` para `allure-results/categories.json`, configurando as categorias de falha do relatório.
+
+As variáveis de ambiente lidas para os metadados são `TEST_ENVIRONMENT`, `BASE_URL`, `TIMEOUT`, `PLATFORM`, `APP_FILE` e `APPIUM_SERVER`. Para direcionar a pasta de resultados, defina `ALLURE_RESULTS_DIR`.
+
+No Windows, use um caminho relativo para o listener do Allure, pois um caminho absoluto com letra de unidade é interpretado como argumento extra. O comando `allure_robotframework:allure-results` funciona igualmente no Windows e no Linux.
+
+Com o Allure CLI instalado, gere e abra o relatório HTML com:
 
 ```bash
 allure generate allure-results -o allure-report --clean

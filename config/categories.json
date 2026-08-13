@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Falha de assercao de negocio",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(AssertionError|Should Be|Should Contain|Dictionary Should|expected|diferente|Validar).*"
+  },
+  {
+    "name": "Erro de infraestrutura ou sessao",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(ConnectionError|Connection refused|Max retries|SSL|proxy|Open Application|Session|WebDriverException|No connection).*"
+  },
+  {
+    "name": "Elemento nao encontrado",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(NoSuchElement|ElementNotFound|Element.*not.*visible|not found|Unable to find|nao encontrado).*"
+  },
+  {
+    "name": "Falha de autenticacao",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(401|Unauthorized|403|Forbidden|token|autenticacao|credenciais).*"
+  },
+  {
+    "name": "Timeout",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(TimeoutError|timed out|Timeout|timeout|expired).*"
+  }
+]

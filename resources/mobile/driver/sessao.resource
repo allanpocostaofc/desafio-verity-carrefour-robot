@@ -1,6 +1,7 @@
 *** Settings ***
 Library    AppiumLibrary
 Library    OperatingSystem
+Library    AllureLibrary
 Resource    ../../../config/capabilities.resource
 Resource    ../../../config/environments.resource
 
@@ -20,3 +21,4 @@ Capturar Tela Do Aplicativo
     Create Directory    ${EXECDIR}${/}results${/}screenshots
     VAR    ${caminho}    ${EXECDIR}${/}results${/}screenshots${/}${nome}.png
     Capture Page Screenshot    ${caminho}
+    Attach File    ${caminho}    name=screenshot    attachment_type=PNG
