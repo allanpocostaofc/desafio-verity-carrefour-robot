@@ -1,0 +1,533 @@
+{
+  "schema": {
+    "name": "serve_rest_api_test_data",
+    "version": "1.0",
+    "selector_field": "selector",
+    "placeholder_syntax": "{{name}}",
+    "materialization": "Geradores sao declarativos; a camada business resolve valores em runtime sem massa embutida no Robot."
+  },
+  "dataset": "valores_limite",
+  "service": {
+    "name": "ServeRest publico",
+    "base_url": "https://serverest.dev",
+    "resource": "/usuarios",
+    "field_types": {
+      "nome": "string",
+      "email": "string",
+      "password": "string"
+    },
+    "documented_maximums": {
+      "nome": null,
+      "email": null,
+      "password": null
+    },
+    "maximums_policy": "Nao inventar limite. Quando o contrato nao informar o maximo, o caso usa um gerador declarativo dependente do contrato e conserva expectativa exploratoria."
+  },
+  "placeholders": {
+    "unique_suffix": {
+      "source": "runtime",
+      "resolver": "unique_per_creation",
+      "format": "lowercase_hex_or_alphanumeric",
+      "scope": "each_creation_request",
+      "collision_policy": "must_not_reuse"
+    },
+    "created_user.id": {
+      "source": "execution_context",
+      "binding": "id_returned_by_prior_creation",
+      "required_before_use": true
+    }
+  },
+  "fragments": {
+    "boundary_base_user": {
+      "nome": "Usuario de fronteira",
+      "email": "qa.boundary+{{unique_suffix}}@qa.com",
+      "password": "qa-boundary-{{unique_suffix}}",
+      "administrador": "false"
+    }
+  },
+  "boundary_generators": {
+    "documented_maximum": {
+      "kind": "string",
+      "resolver": "field_documented_maximum",
+      "length_source": "public_contract",
+      "when_length_is_null": "keep_case_exploratory_and_do_not_assert_acceptance_limit"
+    },
+    "above_documented_maximum": {
+      "kind": "string",
+      "resolver": "field_documented_maximum_plus_delta",
+      "length_source": "public_contract",
+      "delta": 1,
+      "when_length_is_null": "keep_case_exploratory_and_do_not_assert_acceptance_limit"
+    }
+  },
+  "exploratory_expectation": {
+    "status": {
+      "kind": "predicate",
+      "operator": "in",
+      "values": [
+        201,
+        400
+      ],
+      "meaning": "Aceitacao ou rejeicao de validacao e observada; nenhum limite de tamanho e presumido."
+    },
+    "message": {
+      "kind": "not_asserted",
+      "reason": "O contrato publico nao documenta mensagem estavel para limites de nome, email ou password."
+    },
+    "acceptance_limit_assertion": "not_applicable_without_documented_maximum"
+  },
+  "cases": [
+    {
+      "selector": "boundary.nome.empty",
+      "field": "nome",
+      "relation": "empty",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "nome": ""
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Limite minimo e comportamento de string vazia nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.nome.one_character",
+      "field": "nome",
+      "relation": "one_character",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "nome": "A"
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Limite minimo e comportamento de uma caractere nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.nome.documented_maximum",
+      "field": "nome",
+      "relation": "documented_maximum",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "nome": {
+            "generator": "documented_maximum",
+            "field": "nome"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo de nome."
+        }
+      }
+    },
+    {
+      "selector": "boundary.nome.above_documented_maximum",
+      "field": "nome",
+      "relation": "above_documented_maximum",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "nome": {
+            "generator": "above_documented_maximum",
+            "field": "nome"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo de nome."
+        }
+      }
+    },
+    {
+      "selector": "boundary.email.empty",
+      "field": "email",
+      "relation": "empty",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "email": ""
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Formato minimo e comprimento de email nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.email.one_character",
+      "field": "email",
+      "relation": "one_character",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "email": "a"
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Formato minimo e comprimento de email nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.email.documented_maximum",
+      "field": "email",
+      "relation": "documented_maximum",
+      "format_status": "not_specified_by_serve_rest",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "email": {
+            "generator": "documented_maximum",
+            "field": "email",
+            "format": "valid_email_if_contract_defines_one"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo nem fronteira de comprimento de email."
+        }
+      }
+    },
+    {
+      "selector": "boundary.email.above_documented_maximum",
+      "field": "email",
+      "relation": "above_documented_maximum",
+      "format_status": "not_specified_by_serve_rest",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "email": {
+            "generator": "above_documented_maximum",
+            "field": "email",
+            "format": "valid_email_if_contract_defines_one"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo nem fronteira de comprimento de email."
+        }
+      }
+    },
+    {
+      "selector": "boundary.email.valid_format_candidate",
+      "field": "email",
+      "relation": "format_boundary_candidate",
+      "format_status": "not_specified_by_serve_rest",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "email": "a@b.co"
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "A fronteira de formato e comprimento de email nao e especificada pelo servico."
+        }
+      }
+    },
+    {
+      "selector": "boundary.password.empty",
+      "field": "password",
+      "relation": "empty",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "password": ""
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Limite minimo e comportamento de password vazia nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.password.one_character",
+      "field": "password",
+      "relation": "one_character",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "password": "A"
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Limite minimo e comportamento de password de uma caractere nao sao especificados."
+        }
+      }
+    },
+    {
+      "selector": "boundary.password.documented_maximum",
+      "field": "password",
+      "relation": "documented_maximum",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "password": {
+            "generator": "documented_maximum",
+            "field": "password"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo de password."
+        }
+      }
+    },
+    {
+      "selector": "boundary.password.above_documented_maximum",
+      "field": "password",
+      "relation": "above_documented_maximum",
+      "input": {
+        "base_fragment": "boundary_base_user",
+        "overrides": {
+          "password": {
+            "generator": "above_documented_maximum",
+            "field": "password"
+          }
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            201,
+            400
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "ServeRest nao documenta tamanho maximo de password."
+        }
+      }
+    }
+  ],
+  "id_mass": {
+    "invalid": [
+      {
+        "selector": "ids.invalid.empty",
+        "value": "",
+        "reason": "empty_id"
+      },
+      {
+        "selector": "ids.invalid.wrong_format",
+        "value": "id-with-invalid-format",
+        "reason": "not_an_api_issued_id"
+      }
+    ],
+    "existing": [
+      {
+        "selector": "ids.existing.created_user",
+        "value": "{{created_user.id}}",
+        "source": "id_returned_by_prior_creation",
+        "precondition": "users.create.standard"
+      }
+    ],
+    "inexistent": [
+      {
+        "selector": "ids.inexistent.api_shape",
+        "value": {
+          "generator": "api_issued_id",
+          "ensure": "not_found_before_use",
+          "collision_policy": "regenerate_until_absent"
+        },
+        "reason": "valid_shape_but_not_present_in_execution"
+      }
+    ]
+  },
+  "id_expectations": {
+    "existing": {
+      "status": {
+        "kind": "exact",
+        "value": 200
+      },
+      "message": {
+        "kind": "not_asserted",
+        "reason": "Resposta de consulta por id nao exige trecho de mensagem."
+      }
+    },
+    "invalid_or_inexistent": {
+      "status": {
+        "kind": "exact",
+        "value": 400
+      },
+      "message": {
+        "kind": "not_asserted",
+        "reason": "O contrato usado nao fixa mensagem estavel para id invalido ou inexistente."
+      }
+    }
+  },
+  "request_scenarios": [
+    {
+      "selector": "users.list.exactly_101_requests",
+      "operation": "list",
+      "input": {
+        "method": "GET",
+        "path": "/usuarios",
+        "query": {},
+        "headers": {},
+        "authorization": {
+          "required": false,
+          "reason": "Usuarios e um recurso publico"
+        }
+      },
+      "execution": {
+        "request_count": 101,
+        "count_assertion": "exactly",
+        "parallel_safe": true
+      },
+      "expectation": {
+        "per_request": {
+          "status": {
+            "kind": "predicate",
+            "operator": "in",
+            "values": [
+              200
+            ]
+          }
+        },
+        "aggregate": {
+          "kind": "exact",
+          "request_count": 101
+        }
+      }
+    }
+  ]
+}

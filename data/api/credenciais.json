@@ -1,0 +1,201 @@
+{
+  "schema": {
+    "name": "serve_rest_api_test_data",
+    "version": "1.0",
+    "selector_field": "selector",
+    "placeholder_syntax": "{{name}}",
+    "materialization": "Credenciais validas sao vinculadas ao usuario criado durante a execucao; nenhum segredo preexistente e usado."
+  },
+  "dataset": "credenciais",
+  "service": {
+    "name": "ServeRest publico",
+    "base_url": "https://serverest.dev",
+    "login_resource": "/login",
+    "usuarios_resource": "/usuarios",
+    "usuarios_requires_authorization": false,
+    "authorization_coverage": "Manter seletores de Authorization para a cobertura de login e para chamadas posteriores, sem exigir autenticacao no recurso publico /usuarios."
+  },
+  "placeholders": {
+    "unique_suffix": {
+      "source": "runtime",
+      "resolver": "unique_per_creation",
+      "format": "lowercase_hex_or_alphanumeric",
+      "scope": "each_creation_request",
+      "collision_policy": "must_not_reuse"
+    },
+    "created_user.email": {
+      "source": "execution_context",
+      "binding": "email_materialized_in_prior_creation",
+      "required_before_use": true
+    },
+    "created_user.password": {
+      "source": "execution_context",
+      "binding": "password_materialized_in_prior_creation",
+      "required_before_use": true
+    },
+    "login.valid.authorization": {
+      "source": "execution_context",
+      "binding": "response.body.authorization_from_valid_login",
+      "required_before_use": true
+    }
+  },
+  "origin_policy": {
+    "valid_credentials": "derived_from_suite_created_user",
+    "preexisting_account": false,
+    "real_secret": false,
+    "required_creation_selector": "users.create.standard"
+  },
+  "login_cases": [
+    {
+      "selector": "login.valid.created_user",
+      "operation": "login",
+      "preconditions": [
+        "users.create.standard"
+      ],
+      "input": {
+        "body": {
+          "email": "{{created_user.email}}",
+          "password": "{{created_user.password}}"
+        },
+        "headers": {}
+      },
+      "output_bindings": {
+        "login.valid.authorization": "response.body.authorization"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 200
+        },
+        "response_fields": {
+          "authorization": {
+            "type": "non_empty_string"
+          }
+        }
+      }
+    },
+    {
+      "selector": "login.invalid.password",
+      "operation": "login",
+      "preconditions": [
+        "users.create.standard"
+      ],
+      "input": {
+        "body": {
+          "email": "{{created_user.email}}",
+          "password": "wrong-password-{{unique_suffix}}"
+        },
+        "materialize": {
+          "unique_suffix": "per_request"
+        },
+        "headers": {}
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 401
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Email e/ou senha inválidos"
+        }
+      }
+    },
+    {
+      "selector": "login.authorization.malformed_header",
+      "operation": "login",
+      "preconditions": [
+        "users.create.standard"
+      ],
+      "input": {
+        "body": {
+          "email": "{{created_user.email}}",
+          "password": "{{created_user.password}}"
+        },
+        "headers": {
+          "Authorization": "Bearer not-a-valid-token"
+        }
+      },
+      "expectation": {
+        "kind": "exploratory",
+        "status": {
+          "kind": "predicate",
+          "operator": "in",
+          "values": [
+            200,
+            401
+          ]
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "O efeito de um header Authorization adicional no POST /login nao e especificado pelo contrato publico."
+        }
+      }
+    }
+  ],
+  "authorization_cases": [
+    {
+      "selector": "authorization.valid.created_user",
+      "kind": "runtime_token",
+      "source_case": "login.valid.created_user",
+      "token": "{{login.valid.authorization}}",
+      "header": "Bearer {{login.valid.authorization}}",
+      "secret_status": "runtime_only",
+      "usage": "authorization_header_after_successful_login"
+    },
+    {
+      "selector": "authorization.invalid.credentials",
+      "kind": "credential_pair",
+      "source_case": "login.invalid.password",
+      "input": {
+        "email": "{{created_user.email}}",
+        "password": "wrong-password-{{unique_suffix}}"
+      },
+      "materialize": {
+        "unique_suffix": "per_request"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 401
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Email e/ou senha inválidos"
+        }
+      }
+    },
+    {
+      "selector": "authorization.invalid.malformed_token",
+      "kind": "token",
+      "token": "not-a-valid-token",
+      "header": "Bearer not-a-valid-token",
+      "origin": "static_non_secret_fixture",
+      "expectation": {
+        "token_shape": {
+          "kind": "not_a_jwt"
+        }
+      }
+    },
+    {
+      "selector": "authorization.invalid.expired_token",
+      "kind": "token",
+      "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJxdWEtc3VpdGUiLCJleHAiOjF9.",
+      "header": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJxdWEtc3VpdGUiLCJleHAiOjF9.",
+      "origin": "static_non_secret_fixture",
+      "claims": {
+        "sub": "qa-suite",
+        "exp": 1
+      },
+      "expectation": {
+        "token_time_state": {
+          "kind": "expired_at_runtime"
+        },
+        "signature": {
+          "kind": "not_asserted",
+          "reason": "O fixture nao contem segredo real; a cobertura deve classificar o resultado conforme o servidor."
+        }
+      }
+    }
+  ]
+}

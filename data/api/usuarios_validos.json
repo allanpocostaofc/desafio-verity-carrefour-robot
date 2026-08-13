@@ -1,0 +1,157 @@
+{
+  "schema": {
+    "name": "serve_rest_api_test_data",
+    "version": "1.0",
+    "selector_field": "selector",
+    "placeholder_syntax": "{{name}}",
+    "materialization": "A camada business resolve os placeholders antes de enviar a requisicao HTTP."
+  },
+  "dataset": "usuarios_validos",
+  "service": {
+    "name": "ServeRest publico",
+    "base_url": "https://serverest.dev",
+    "resource": "/usuarios",
+    "field_names": [
+      "nome",
+      "email",
+      "password",
+      "administrador"
+    ],
+    "usuarios_requires_authorization": false
+  },
+  "placeholders": {
+    "unique_suffix": {
+      "source": "runtime",
+      "resolver": "unique_per_creation",
+      "format": "lowercase_hex_or_alphanumeric",
+      "scope": "each_creation_request",
+      "collision_policy": "must_not_reuse"
+    },
+    "created_user.id": {
+      "source": "execution_context",
+      "binding": "id_returned_by_prior_creation",
+      "required_before_use": true
+    },
+    "created_user.email": {
+      "source": "execution_context",
+      "binding": "email_materialized_in_prior_creation",
+      "required_before_use": true
+    }
+  },
+  "fragments": {
+    "standard_creation": {
+      "nome": "Usuario QA ServeRest",
+      "email": "qa.serverest+{{unique_suffix}}@qa.com",
+      "password": "qa-suite-{{unique_suffix}}",
+      "administrador": "false"
+    },
+    "administrator_creation": {
+      "nome": "Administrador QA ServeRest",
+      "email": "qa.serverest.admin+{{unique_suffix}}@qa.com",
+      "password": "qa-suite-admin-{{unique_suffix}}",
+      "administrador": "true"
+    }
+  },
+  "cases": [
+    {
+      "selector": "users.create.standard",
+      "operation": "create",
+      "input": {
+        "body_fragment": "standard_creation",
+        "materialize": {
+          "unique_suffix": "per_creation"
+        }
+      },
+      "output_bindings": {
+        "created_user.id": "response.body._id",
+        "created_user.email": "request.body.email",
+        "created_user.password": "request.body.password"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 201
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Cadastro realizado com sucesso"
+        }
+      }
+    },
+    {
+      "selector": "users.create.administrator",
+      "operation": "create",
+      "input": {
+        "body_fragment": "administrator_creation",
+        "materialize": {
+          "unique_suffix": "per_creation"
+        }
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 201
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Cadastro realizado com sucesso"
+        }
+      }
+    },
+    {
+      "selector": "users.update.standard",
+      "operation": "update",
+      "preconditions": [
+        "users.create.standard"
+      ],
+      "input": {
+        "target_id": "{{created_user.id}}",
+        "body": {
+          "nome": "Usuario QA ServeRest Atualizado",
+          "email": "qa.serverest.updated+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-updated-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "materialize": {
+          "unique_suffix": "per_request"
+        }
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 200
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Registro alterado com sucesso"
+        }
+      }
+    },
+    {
+      "selector": "users.create.duplicate_existing_email",
+      "operation": "create",
+      "preconditions": [
+        "users.create.standard"
+      ],
+      "input": {
+        "body": {
+          "nome": "Usuario Duplicado QA",
+          "email": "{{created_user.email}}",
+          "password": "qa-suite-duplicate",
+          "administrador": "false"
+        },
+        "email_intent": "reuse_existing_email_deliberately"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "contains",
+          "value": "Este email já está sendo usado"
+        }
+      }
+    }
+  ]
+}

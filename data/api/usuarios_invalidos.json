@@ -1,0 +1,339 @@
+{
+  "schema": {
+    "name": "serve_rest_api_test_data",
+    "version": "1.0",
+    "selector_field": "selector",
+    "placeholder_syntax": "{{name}}",
+    "materialization": "A camada business resolve os placeholders antes de enviar a requisicao HTTP."
+  },
+  "dataset": "usuarios_invalidos",
+  "service": {
+    "name": "ServeRest publico",
+    "base_url": "https://serverest.dev",
+    "resource": "/usuarios",
+    "operation": "create",
+    "field_types": {
+      "nome": "string",
+      "email": "string",
+      "password": "string",
+      "administrador": "string"
+    }
+  },
+  "placeholders": {
+    "unique_suffix": {
+      "source": "runtime",
+      "resolver": "unique_per_creation",
+      "format": "lowercase_hex_or_alphanumeric",
+      "scope": "each_creation_request",
+      "collision_policy": "must_not_reuse"
+    }
+  },
+  "expectation_policy": {
+    "validation_status": {
+      "kind": "exact",
+      "value": 400
+    },
+    "message_when_not_documented": {
+      "kind": "not_asserted",
+      "reason": "O contrato publico nao fixa uma mensagem estavel para esta validacao."
+    }
+  },
+  "cases": [
+    {
+      "selector": "users.invalid.missing_nome",
+      "input": {
+        "body": {
+          "email": "qa.invalid+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "missing_field": "nome"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de campo ausente nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.missing_email",
+      "input": {
+        "body": {
+          "nome": "Usuario sem email",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "missing_field": "email"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de campo ausente nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.missing_password",
+      "input": {
+        "body": {
+          "nome": "Usuario sem password",
+          "email": "qa.invalid.password+{{unique_suffix}}@qa.com",
+          "administrador": "false"
+        },
+        "missing_field": "password"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de campo ausente nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.missing_administrador",
+      "input": {
+        "body": {
+          "nome": "Usuario sem administrador",
+          "email": "qa.invalid.administrador+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-{{unique_suffix}}"
+        },
+        "missing_field": "administrador"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de campo ausente nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.nome_wrong_type",
+      "input": {
+        "body": {
+          "nome": 123,
+          "email": "qa.invalid.type.nome+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "wrong_type_field": "nome"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de tipo incorreto nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.email_wrong_type",
+      "input": {
+        "body": {
+          "nome": "Usuario email tipo incorreto",
+          "email": 123,
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "wrong_type_field": "email"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de tipo incorreto nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.password_wrong_type",
+      "input": {
+        "body": {
+          "nome": "Usuario password tipo incorreto",
+          "email": "qa.invalid.type.password+{{unique_suffix}}@qa.com",
+          "password": true,
+          "administrador": "false"
+        },
+        "wrong_type_field": "password"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de tipo incorreto nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.administrador_wrong_type",
+      "input": {
+        "body": {
+          "nome": "Usuario administrador tipo incorreto",
+          "email": "qa.invalid.type.administrador+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": false
+        },
+        "wrong_type_field": "administrador"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de tipo incorreto nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.all_string_fields_wrong_type",
+      "input": {
+        "body": {
+          "nome": 123,
+          "email": [
+            "not-a-string"
+          ],
+          "password": {
+            "value": "not-a-string"
+          },
+          "administrador": false
+        },
+        "wrong_type_fields": [
+          "nome",
+          "email",
+          "password",
+          "administrador"
+        ]
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de tipo incorreto nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.email_without_at",
+      "input": {
+        "body": {
+          "nome": "Usuario email sem arroba",
+          "email": "qa.invalid{{unique_suffix}}example.test",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "invalid_format": "email_without_at_sign"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "O trecho de mensagem de formato de email nao e tratado como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.email_without_domain",
+      "input": {
+        "body": {
+          "nome": "Usuario email sem dominio",
+          "email": "qa.invalid{{unique_suffix}}@",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "false"
+        },
+        "invalid_format": "email_without_domain"
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "O trecho de mensagem de formato de email nao e tratado como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.partial_payload",
+      "input": {
+        "body": {
+          "nome": "Usuario com payload parcial",
+          "email": "qa.invalid.partial+{{unique_suffix}}@qa.com",
+          "administrador": "false"
+        },
+        "missing_fields": [
+          "password"
+        ]
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de payload parcial nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    },
+    {
+      "selector": "users.invalid.administrador_malformed_value",
+      "input": {
+        "body": {
+          "nome": "Usuario administrador malformado",
+          "email": "qa.invalid.admin-value+{{unique_suffix}}@qa.com",
+          "password": "qa-suite-{{unique_suffix}}",
+          "administrador": "yes"
+        },
+        "malformed_field": "administrador",
+        "accepted_values_in_contract": [
+          "true",
+          "false"
+        ]
+      },
+      "expectation": {
+        "status": {
+          "kind": "exact",
+          "value": 400
+        },
+        "message": {
+          "kind": "not_asserted",
+          "reason": "Mensagem de administrador malformado nao e tratada como estavel pelo contrato publico."
+        }
+      }
+    }
+  ]
+}
