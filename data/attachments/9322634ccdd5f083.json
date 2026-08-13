@@ -1,0 +1,17 @@
+{
+  "method": "PUT",
+  "url": "https://serverest.dev/usuarios/Ajcw1mTfWeJHJRIC",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "136",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "administrador": "false",
+    "email": "qa.invalid.partial+5e71c748d3454bc597f795a63d09a0e1@qa.com",
+    "nome": "Usuario com payload parcial"
+  }
+}

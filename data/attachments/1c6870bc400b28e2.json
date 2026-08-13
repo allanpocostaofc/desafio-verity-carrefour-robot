@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "https://serverest.dev/login",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "122",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "email": "qa.serverest+be28896c6c154151b5cc5a33d71f93be@qa.com",
+    "password": "***MASKED***"
+  }
+}

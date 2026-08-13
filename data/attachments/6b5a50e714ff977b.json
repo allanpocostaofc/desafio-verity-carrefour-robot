@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "https://serverest.dev/usuarios/57a9559d76b84831",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive"
+  },
+  "body": null
+}

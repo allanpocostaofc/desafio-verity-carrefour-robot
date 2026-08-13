@@ -1,0 +1,22 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "8754171a61e8f8abe25883bcc385362d",
+    "date": "Thu, 13 Aug 2026 17:14:04 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "365"
+  },
+  "body": {
+    "message": "Login realizado com sucesso",
+    "authorization": "***MASKED***"
+  }
+}

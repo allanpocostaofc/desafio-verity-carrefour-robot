@@ -1,0 +1,21 @@
+{
+  "status_code": 400,
+  "reason": "Bad Request",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "e7ce12ea4cf5ae7a87bafba792827d3e",
+    "date": "Thu, 13 Aug 2026 17:18:05 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "67"
+  },
+  "body": {
+    "administrador": "administrador deve ser 'true' ou 'false'"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "method": "PUT",
+  "url": "https://serverest.dev/usuarios/Xuto2dxoYX7VtCyY",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "207",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "administrador": "false",
+    "email": "qa.serverest.updated+a1ccd2a5f6ca44dc9a25617c131c5da1@qa.com",
+    "nome": "Usuario QA ServeRest Atualizado",
+    "password": "***MASKED***"
+  }
+}
