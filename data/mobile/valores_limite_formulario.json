@@ -1,0 +1,8 @@
+{
+  "dataset": "valores_limite_formulario",
+  "cases": [
+    { "selector": "cadastro.limite.abaixo_minimo", "email": "limite.abaixo@teste.com", "senha": "Senha12", "repeticao": "Senha12", "resultado": "erro", "mensagem_erro": "Please enter at least 8 characters" },
+    { "selector": "cadastro.limite.minimo", "email": "limite.min@teste.com", "senha": "Senha123", "repeticao": "Senha123", "resultado": "sucesso", "mensagem_sucesso": "You successfully signed up!" },
+    { "selector": "cadastro.limite.maximo", "email": "limite.max@teste.com", "senha": "SenhaMuitoLongaParaLimiteMaximo1234567890", "repeticao": "SenhaMuitoLongaParaLimiteMaximo1234567890", "resultado": "sucesso", "mensagem_sucesso": "You successfully signed up!" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "formularios",
+  "cases": [
+    { "selector": "form.valido", "texto": "webdriver rocks", "mensagem_echo": "webdriver rocks" },
+    { "selector": "form.caracteres_especiais", "texto": "Acao@#$%&*()_cao", "mensagem_echo": "Acao@#$%&*()_cao" },
+    { "selector": "form.acentuacao", "texto": "Inspecao Manutencao Producao Cao", "mensagem_echo": "Inspecao Manutencao Producao Cao" },
+    { "selector": "form.cadastro.campo_vazio", "email": "", "senha": "SenhaValida1", "repeticao": "SenhaValida1", "mensagem_erro": "Please enter a valid email address" },
+    { "selector": "form.email.decisao.invalido_preenchido", "email": "emailinvalido", "senha": "SenhaValida1", "mensagem": "Please enter a valid email address", "deve_ter_erro": "sim" },
+    { "selector": "form.email.decisao.vazio", "email": "", "senha": "SenhaValida1", "mensagem": "Please enter a valid email address", "deve_ter_erro": "sim" },
+    { "selector": "form.email.decisao.valido_preenchido", "email": "valido@teste.com", "senha": "123", "mensagem": "Please enter a valid email address", "deve_ter_erro": "nao" },
+    { "selector": "form.estado.preservacao", "texto": "estado123", "mensagem_echo": "estado123" }
+  ]
+}

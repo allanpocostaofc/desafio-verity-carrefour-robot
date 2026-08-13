@@ -1,0 +1,7 @@
+{
+  "dataset": "credenciais_login",
+  "cases": [
+    { "selector": "login.valido", "email": "qa.wdio@teste.com", "senha": "SenhaValida1", "mensagem_sucesso": "You are logged in!" },
+    { "selector": "login.senha_incorreta", "email": "qa.wdio@teste.com", "senha": "123", "mensagem_erro": "Please enter at least 8 characters" }
+  ]
+}
