@@ -1,4 +1,4 @@
-## Visão Geral
+# Visão Geral
 
 Este projeto contém uma base de automação de qualidade com Robot Framework para testes de API do ServeRest e testes mobile do aplicativo nativo de demonstração do WebdriverIO. A estrutura é organizada em camadas para separar transporte, regras de negócio, páginas, dados e casos de teste.
 
@@ -137,3 +137,66 @@ Com o Allure CLI instalado, gere e abra o relatório HTML com:
 allure generate allure-results -o allure-report --clean
 allure open allure-report
 ```
+
+## Pipeline de CI (GitHub Actions)
+
+O pipeline está definido em `.github/workflows/ci.yml` e executa em `ubuntu-latest`.
+
+### Gatilhos
+
+- **Push** nas branches `main`.
+- **Pull request** direcionado à branch `main`.
+- **Execução manual** via `workflow_dispatch` na aba Actions do GitHub.
+
+### Jobs
+
+#### 1. `setup`
+
+Faz checkout do código, configura Python 3.14, restaura o cache do pip e instala `requirements.txt`. Os demais jobs dependem deste.
+
+#### 2. `test-api`
+
+Executa a suíte `tests/api` com `--exclude lenta` (exclui o teste de rate limit). Gera resultados Allure, aplica sanitização de credenciais e publica `allure-results-api` como artifact.
+
+#### 3. `test-mobile`
+
+Baixa o APK do WebdriverIO a partir de um GitHub Release, configura o Android SDK, cria um AVD (com cache entre execuções), inicia o emulador com `reactivecircus/android-emulator-runner`, sobe o Appium e executa `tests/mobile` com `--variable PLATFORM:android`. Publica `allure-results-mobile` e `failure-screenshots-mobile` como artifacts. Se o emulador falhar por indisponibilidade de ambiente, o job falha visivelmente sem derrubar o pipeline.
+
+#### 4. `report`
+
+Executa mesmo se `test-api` ou `test-mobile` falharem (`if: always()`). Baixa os artifacts Allure dos dois jobs, consolida em uma única pasta, restaura o histórico anterior a partir da branch `gh-pages`, gera o relatório HTML com Allure CLI e publica na branch `gh-pages`. A URL pública do relatório é impressa no resumo do job.
+
+### Artefatos
+
+Na aba **Actions** > execução > job, baixe:
+
+| Artifact | Job | Conteúdo |
+|---|---|---|
+| `allure-results-api` | test-api | Resultados Allure da suíte de API |
+| `allure-results-mobile` | test-mobile | Resultados Allure da suíte mobile |
+| `failure-screenshots-mobile` | test-mobile | Screenshots capturados em falha |
+
+### Relatório Publicado
+
+O relatório Allure consolidado é publicado no GitHub Pages a cada execução do pipeline:
+
+```
+https://<owner>.github.io/<repository>/
+```
+
+Substitua `<owner>` pelo nome de usuário ou organização e `<repository>` pelo nome do repositório. O relatório preserva o histórico entre execuções, permitindo acompanhar a evolução.
+
+### Secrets Necessários
+
+Cadastre os seguintes secrets no repositório (Settings > Secrets and variables > Actions):
+
+| Secret | Obrigatório | Descrição |
+|---|---|---|
+| Nenhum secret customizado | — | O pipeline usa apenas `GITHUB_TOKEN` (fornecido automaticamente pelo GitHub Actions) para baixar o APK de releases e publicar no Pages |
+
+### Configurações Manuais no GitHub
+
+Antes da primeira execução, configure:
+
+1. **GitHub Pages**: vá em Settings > Pages e em Source selecione **GitHub Actions** (não "Deploy from a branch").
+2. **Release com APK**: crie um release com a tag `v2.2.0` e anexe o arquivo `android.wdio.native.app.v2.2.0.apk` como asset. O pipeline baixa o APK a partir desta release. Se precisar mudar a tag ou o nome do arquivo, edite as variáveis `APK_RELEASE_TAG` e `APK_FILENAME` no início do `ci.yml`.
