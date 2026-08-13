@@ -2,6 +2,7 @@
 Library     OperatingSystem
 Library     Collections
 Library     String
+Library     BuiltIn
 
 
 *** Keywords ***
@@ -60,7 +61,8 @@ Montar Capabilities Browserstack
         Fail
         ...    PLATFORM inválida: ${PLATAFORMA}. Use android ou ios. Exemplos: robot --variable PLATFORM:android --variable APP_FILE:nome.apk tests/mobile ou robot --variable PLATFORM:ios --variable APP_FILE:nome.app.zip tests/mobile
     END
-    ${SESSION_NAME}=    Set Variable If    $TEST_NAME != ''    ${TEST_NAME}    ${SUITE_NAME}
+    ${TEST_NAME_EXISTS}=    Run Keyword And Return Status    Variable Should Exist    ${TEST_NAME}
+    ${SESSION_NAME}=    Set Variable If    ${TEST_NAME_EXISTS}    ${TEST_NAME}    ${SUITE_NAME}
     &{BS_OPTIONS}=    Create Dictionary
     ...    userName=${BROWSERSTACK_USERNAME}
     ...    accessKey=${BROWSERSTACK_ACCESS_KEY}

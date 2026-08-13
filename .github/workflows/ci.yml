@@ -94,131 +94,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  test-mobile:
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download APK from release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release download "$APK_RELEASE_TAG" \
-            --repo "${{ github.repository }}" \
-            --pattern "$APK_FILENAME" \
-            --dir apps/android
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Cache Android SDK
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.ANDROID_HOME }}/cmdline-tools
-            ${{ env.ANDROID_HOME }}/platform-tools
-            ${{ env.ANDROID_HOME }}/build-tools
-            ${{ env.ANDROID_HOME }}/platforms
-            ${{ env.ANDROID_HOME }}/system-images
-          key: android-sdk-${{ runner.os }}-latest
-
-      - name: Install emulator and system image
-        run: |
-          sdkmanager --install "emulator" "system-images;android-33;default;x86_64"
-
-      - name: Cache AVD
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/avd
-          key: avd-${{ runner.os }}-api33-x86_64
-
-      - name: Create AVD
-        run: |
-          if [ ! -d ~/.android/avd/test.avd ]; then
-            avdmanager create avd \
-              --name test \
-              --package "system-images;android-33;default;x86_64" \
-              --device "pixel_6" \
-              --force
-          fi
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
-
-      - name: Run mobile tests on emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_EMU_startup_timeout_minutes: 5
-        with:
-          api-level: 33
-          arch: x86_64
-          target: default
-          avd-name: test
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: |
-            sleep 10 && npx --yes appium server --port 4723 &
-            until curl -sf http://127.0.0.1:4723/wd/hub/status > /dev/null 2>&1; do
-              sleep 2
-            done
-            python -m robot \
-              --variable PLATFORM:android \
-              --variable APP_FILE:${{ env.APK_FILENAME }} \
-              --listener libs/AllureRequestsMasking.py \
-              --listener allure_robotframework:allure-results-mobile \
-              --outputdir results/mobile \
-              tests/mobile
-
-      - name: Sanitize Allure results
-        if: always()
-        run: python config/allure_sanitize.py
-        env:
-          ALLURE_RESULTS_DIR: allure-results-mobile
-
-      - name: Write Allure environment
-        if: always()
-        run: python config/allure_environment.py
-        env:
-          ALLURE_RESULTS_DIR: allure-results-mobile
-          TEST_ENVIRONMENT: ci
-          PLATFORM: android
-          APP_FILE: ${{ env.APK_FILENAME }}
-          APPIUM_SERVER: http://127.0.0.1:4723
-
-      - name: Compress mobile Allure results
-        if: always()
-        run: |
-          if [ -d allure-results-mobile ]; then
-            tar -czf allure-results-mobile.tar.gz -C allure-results-mobile .
-          fi
-
-      - name: Upload mobile Allure results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: allure-results-mobile
-          path: allure-results-mobile.tar.gz
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Upload failure screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: failure-screenshots-mobile
-          path: results/screenshots/
-          if-no-files-found: warn
-          retention-days: 30
-
   test-mobile-browserstack:
     needs: setup
     runs-on: ubuntu-latest
@@ -323,7 +198,7 @@ jobs:
           retention-days: 30
 
   report:
-    needs: [test-api, test-mobile, test-mobile-browserstack]
+    needs: [test-api, test-mobile-browserstack]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -335,13 +210,6 @@ jobs:
         with:
           name: allure-results-api
           path: allure-results-api/
-        continue-on-error: true
-
-      - name: Download mobile Allure results
-        uses: actions/download-artifact@v4
-        with:
-          name: allure-results-mobile
-          path: allure-results-mobile/
         continue-on-error: true
 
       - name: Download BrowserStack mobile Allure results
@@ -357,9 +225,7 @@ jobs:
           if [ -f allure-results-api/allure-results-api.tar.gz ]; then
             tar -xzf allure-results-api/allure-results-api.tar.gz -C allure-results
           fi
-          if [ -f allure-results-mobile/allure-results-mobile.tar.gz ]; then
-            tar -xzf allure-results-mobile/allure-results-mobile.tar.gz -C allure-results
-          fi
+
           if [ -f allure-results-mobile-browserstack/allure-results-mobile-browserstack.tar.gz ]; then
             tar -xzf allure-results-mobile-browserstack/allure-results-mobile-browserstack.tar.gz -C allure-results
           fi
