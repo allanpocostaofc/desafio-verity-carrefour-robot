@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_run": "2026-08-13T04:35:22.911Z",
+    "root": "C:\\Users\\allan\\Documents\\Projetos\\desafio-verity-carrefour-robot",
+    "include_patterns": [
+      "libs/**/*.py",
+      "resources/**/*.resource",
+      "config/**/*.resource",
+      "tests/**/*.robot",
+      ".github/workflows/*.yml"
+    ],
+    "exclude_patterns": [
+      ".venv/**",
+      "**/__pycache__/**",
+      "results/**",
+      "apps/**"
+    ],
+    "exceptions": []
+  },
+  "file_hashes": {
+    "config/capabilities.resource": "ec82cb67f79793657037621027278937",
+    "config/environments.resource": "ee42c972d50bf510c8831309523f2aed",
+    "libs/JsonDataLoader.py": "bc64f3038f3a1496f0a112b3f50a7a7c",
+    "resources/common/assertions.resource": "2eab8f64dd4464be8eb67307e12c54a4",
+    "resources/common/json_reader.resource": "34eb25bd0fb3a5626892790095db1d83"
+  },
+  "folder_hashes": {
+    ".": "",
+    "config": "324f27e25a74a00f8527e1363a736ab8",
+    "libs": "1a2e867684bd8cbaf821f422b277f2fb",
+    "resources": "83c2ea42ad00bbb9eb74c2299c6d02ae",
+    "resources/common": "83c2ea42ad00bbb9eb74c2299c6d02ae"
+  }
+}

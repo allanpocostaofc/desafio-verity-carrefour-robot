@@ -1,0 +1,7 @@
+robotframework==7.4.2
+robotframework-requests==0.9.7
+robotframework-appiumlibrary==3.2.1
+Appium-Python-Client==6.0.0
+robotframework-datadriver==1.11.2
+allure-robotframework==2.16.0
+robotframework-tidy==4.18.0
