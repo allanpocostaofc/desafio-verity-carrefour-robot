@@ -376,10 +376,6 @@ Observação para Windows registrada no `README.md`: use um caminho **relativo**
 
 Para qualquer ferramenta da segunda lista, siga a documentação oficial do fornecedor para o procedimento de instalação correspondente ao seu sistema operacional. Este guia não reproduz comandos de instalação que não estejam comprovados nos arquivos do repositório.
 
-## Divergência Conhecida entre Documentação e Pipeline
+## Nota sobre o CI Mobile
 
-O `README.md` descreve o job `test-mobile` executando em emulador Android no runner (com `sdkmanager`, criação de AVD e `reactivecircus/android-emulator-runner`). O arquivo `.github/workflows/ci.yml` atualmente define, em seu lugar, o job `test-mobile-browserstack`, que executa a suíte mobile no BrowserStack e publica os artifacts `allure-results-mobile-browserstack` e `failure-screenshots-mobile-browserstack`.
-
-Na mesma linha, a tabela de secrets do `README.md` afirma que nenhum secret customizado é necessário, mas o `ci.yml` consome `BROWSERSTACK_USERNAME` e `BROWSERSTACK_ACCESS_KEY` como secrets do repositório.
-
-Ao configurar o CI, use o `.github/workflows/ci.yml` como fonte de verdade.
+A execução mobile no CI é feita no BrowserStack pelo job `test-mobile-browserstack`, e requer os secrets `BROWSERSTACK_USERNAME` e `BROWSERSTACK_ACCESS_KEY` cadastrados no repositório. Emulador, Appium local e Android SDK não são necessários nesse fluxo.

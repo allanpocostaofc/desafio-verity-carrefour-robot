@@ -158,13 +158,13 @@ Faz checkout do código, configura Python 3.14, restaura o cache do pip e instal
 
 Executa a suíte `tests/api` com `--exclude lenta` (exclui o teste de rate limit). Gera resultados Allure, aplica sanitização de credenciais e publica `allure-results-api` como artifact.
 
-#### 3. `test-mobile`
+#### 3. `test-mobile-browserstack`
 
-Baixa o APK do WebdriverIO a partir de um GitHub Release, configura o Android SDK, cria um AVD (com cache entre execuções), inicia o emulador com `reactivecircus/android-emulator-runner`, sobe o Appium e executa `tests/mobile` com `--variable PLATFORM:android`. Publica `allure-results-mobile` e `failure-screenshots-mobile` como artifacts. Se o emulador falhar por indisponibilidade de ambiente, o job falha visivelmente sem derrubar o pipeline.
+Baixa o APK do WebdriverIO a partir de um GitHub Release para `apps/android`, configura o ambiente do BrowserStack a partir dos secrets `BROWSERSTACK_USERNAME` e `BROWSERSTACK_ACCESS_KEY`, faz o upload do APK para o App Automate (com `custom_id=carrefour-android`) e executa `tests/mobile` com `--variable PLATFORM:android` contra o hub em nuvem do BrowserStack. O `app_url` retornado pelo upload é repassado à execução em `BROWSERSTACK_APP_ID`. Publica `allure-results-mobile-browserstack` e `failure-screenshots-mobile-browserstack` como artifacts.
 
 #### 4. `report`
 
-Executa mesmo se `test-api` ou `test-mobile` falharem (`if: always()`). Baixa os artifacts Allure dos dois jobs, consolida em uma única pasta, restaura o histórico anterior a partir da branch `gh-pages`, gera o relatório HTML com Allure CLI e publica na branch `gh-pages`. A URL pública do relatório é impressa no resumo do job.
+Depende de `test-api` e `test-mobile-browserstack` e executa mesmo se qualquer um deles falhar (`if: always()`). Baixa os artifacts Allure dos dois jobs, consolida em uma única pasta, restaura o histórico anterior a partir da branch `gh-pages`, gera o relatório HTML com Allure CLI e publica na branch `gh-pages`. A URL pública do relatório é impressa no resumo do job.
 
 ### Artefatos
 
@@ -173,8 +173,8 @@ Na aba **Actions** > execução > job, baixe:
 | Artifact | Job | Conteúdo |
 |---|---|---|
 | `allure-results-api` | test-api | Resultados Allure da suíte de API |
-| `allure-results-mobile` | test-mobile | Resultados Allure da suíte mobile |
-| `failure-screenshots-mobile` | test-mobile | Screenshots capturados em falha |
+| `allure-results-mobile-browserstack` | test-mobile-browserstack | Resultados Allure da suíte mobile executada no BrowserStack |
+| `failure-screenshots-mobile-browserstack` | test-mobile-browserstack | Screenshots capturados em falha |
 
 ### Relatório Publicado
 
@@ -192,7 +192,9 @@ Cadastre os seguintes secrets no repositório (Settings > Secrets and variables 
 
 | Secret | Obrigatório | Descrição |
 |---|---|---|
-| Nenhum secret customizado | — | O pipeline usa apenas `GITHUB_TOKEN` (fornecido automaticamente pelo GitHub Actions) para baixar o APK de releases e publicar no Pages |
+| `BROWSERSTACK_USERNAME` | Sim | Usuário do BrowserStack, usado para configurar o ambiente, enviar o app ao App Automate e executar a suíte mobile no hub |
+| `BROWSERSTACK_ACCESS_KEY` | Sim | Access key do BrowserStack, usada em conjunto com o usuário nas mesmas etapas |
+| `GITHUB_TOKEN` | Automático | Fornecido pelo GitHub Actions; não precisa ser cadastrado. Usado para baixar o APK de releases e publicar no Pages |
 
 ### Configurações Manuais no GitHub
 
@@ -200,3 +202,4 @@ Antes da primeira execução, configure:
 
 1. **GitHub Pages**: vá em Settings > Pages e em Source selecione **GitHub Actions** (não "Deploy from a branch").
 2. **Release com APK**: crie um release com a tag `v2.2.0` e anexe o arquivo `android.wdio.native.app.v2.2.0.apk` como asset. O pipeline baixa o APK a partir desta release. Se precisar mudar a tag ou o nome do arquivo, edite as variáveis `APK_RELEASE_TAG` e `APK_FILENAME` no início do `ci.yml`.
+3. **Conta BrowserStack com App Automate**: tenha uma conta BrowserStack com acesso ao App Automate e cadastre os secrets `BROWSERSTACK_USERNAME` e `BROWSERSTACK_ACCESS_KEY`. Sem eles, o job `test-mobile-browserstack` não consegue enviar o app nem abrir a sessão no hub.

@@ -7,7 +7,7 @@ Suíte de automação de QA em Robot Framework para dois desafios: (1) API de ge
 - `requirements.txt`: manifesto de dependências (RF 7.4.2, robotframework-requests 0.9.7, robotframework-appiumlibrary 3.2.1, Appium-Python-Client 6.0.0, robotframework-datadriver 1.11.2, allure-robotframework 2.16.0, robotframework-tidy 4.18.0).
 - `config/capabilities.resource`: ponto de entrada da sessão mobile (`Obter Capabilities`, dirigido por `--variable PLATFORM` e `--variable APP_FILE`).
 - `config/environments.resource`: resolução de URL base, credenciais e timeouts por variável de ambiente.
-- `.github/workflows/ci.yml`: pipeline em ubuntu-latest (instala deps, valida versão RF, imports e dry-run de config).
+- `.github/workflows/ci.yml`: pipeline em `ubuntu-latest` com setup Python, testes de API, testes mobile no BrowserStack (upload do APK) e geração/publicação do relatório Allure no GitHub Pages.
 - `tests/api/`, `tests/mobile/`: onde os casos de teste vivem (a preencher).
 
 ## Directory Map (Aggregated)
