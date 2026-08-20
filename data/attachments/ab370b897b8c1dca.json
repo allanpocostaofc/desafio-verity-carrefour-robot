@@ -1,0 +1,835 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "59c0b492b4d19b58e37c5f6c24d633dd",
+    "date": "Thu, 20 Aug 2026 23:06:09 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "26347"
+  },
+  "body": {
+    "quantidade": 116,
+    "usuarios": [
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266319061@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "0CkOxJnaVvIOOp6Q"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266620360@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "0DAG5PLBykVxVJAM"
+      },
+      {
+        "nome": "Fulano da Silva",
+        "email": "fulano@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "0uxuPY0cbmQhpEz1"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266622232@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1C1AoKj5hBOtTmcC"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266508861@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1CHjPBhaciscNEEn"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266110061@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1Raxl7vWPHBW5qpR"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266097866@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1VNYdWh7YODVAfEK"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266320805@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "1lGCPIBCe21lSlvv"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266231114@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "2uT0xWpWJRyI53dM"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266103955@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "2wv2li2ZumYPnxLw"
+      },
+      {
+        "nome": "Fulano da Silva",
+        "email": "usuario1787262481454@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "2zMFHvxDV5uE6LbA"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264774129@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "3Ly8SL6KkmXapZjw"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252360737@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "3TgnZgL4ReQEXgwz"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266131964@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "455kSQG86nFrVA8d"
+      },
+      {
+        "nome": "FLAVIO PEPINO",
+        "email": "flavio6311@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "46cNDpSXBebl4EjL"
+      },
+      {
+        "nome": "Daisy Kovacek",
+        "email": "daisy.kovacek@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "4kfPxpbFF06GEGZ3"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266609931@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "56BeJTo8ll7zxLvU"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266228834@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "5XVPhPktdFagDDeP"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266621579@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "5ZAeg6Zm8cZcUEaJ"
+      },
+      {
+        "nome": "Deborah Kertzmann",
+        "email": "deborah_kertzmann@hotmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "61EBnUUX0FSw0k7p"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266507687@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "6L7Y5JaE0agyhJtM"
+      },
+      {
+        "administrador": "false",
+        "email": "qa.serverest+10c4bb0e97dc4b78913536f3664a9a11@qa.com",
+        "nome": "Usuario QA ServeRest",
+        "password": "***MASKED***",
+        "_id": "6PXYOVpEf9j2XSZD"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787261433299@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "6k4zSEFTLsTlTTSX"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266608736@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "6nH469bEn4fViSuX"
+      },
+      {
+        "nome": "Letitia Crist DVM",
+        "email": "hulda_veum-howell36@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "7OxGG4mQAPbX3JCa"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266311851@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "7W042eVWX5SWZi4E"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266613802@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "93jF6mVIlLPQohzT"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264838294@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "BdStBM5J2LTfoetI"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266303931@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "C6QvtauCbufBPHtY"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266123958@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "CNB3bgcKutnOt2wD"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266606456@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Cg1uxCrHvQYle11q"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266106195@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "EBxOGLxOMDe4q0IM"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266224940@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "EGlsJUKIcfduvvp7"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264881511@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "EPF3fSLikj3TnhTV"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266112632@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Ec4YvRrdnQNapnsK"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264873501@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "EumF0gcu5IceEoKE"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787265045926@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "GVyPIJj9Uz6ryVuj"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266515424@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "GXwRNG7G35KKftUg"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266118406@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Ggt02r4OCEEfCezt"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787261307583@mail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "HR76BS0gwvvo4hty"
+      },
+      {
+        "nome": "Leona Hamill",
+        "email": "leona_hamill17@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "IlQchYu01f0ip2td"
+      },
+      {
+        "nome": "Fulano da Silva",
+        "email": "usuario1787260548403@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "JTgThtN3TabH1FMK"
+      },
+      {
+        "nome": "Checker Probe",
+        "email": "lt1787259985998216745@qa.dev",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "JnRWpnMzPyQU8DWN"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266100641@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "K2YSx9aq0DEcymrR"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266504188@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "KHgrkqkt1r0kqyiw"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252438309@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "KvXRpRh5SdRy1VsZ"
+      },
+      {
+        "nome": "Nathaniel Schamberger-Breitenberg",
+        "email": "hubert8@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "LFfWeDX7WjVwPw3g"
+      },
+      {
+        "nome": "Andres Hilll",
+        "email": "beaulah.legros78@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "LVvWbNCPeMZQCtcG"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264770507@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "M2FEjuMAr7CCVXDR"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266604567@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "ND2WRNRDmvVGEo4k"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266305689@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "NizIxsm5NkH3lqyh"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266293915@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "O2hip2twN6qnlu2j"
+      },
+      {
+        "nome": "Kiana Zieme",
+        "email": "nicolette97@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Q28CE58PPBPMvQzW"
+      },
+      {
+        "nome": "Cristina Kunze",
+        "email": "cristina_kunze@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "QUDn1GuVksTD9VD8"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264876876@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "QblFo5pGIIerOPbt"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266130211@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "RRc538cjj1qEqTQg"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252494686@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "RYfI9XTccpzZoo6X"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266522401@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "RhTEdQgtwqV9dqTR"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266501121@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "RqPTvuuXLWEYFlIq"
+      },
+      {
+        "nome": "Vena Toy",
+        "email": "vena_toy@hotmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "SdbHYrhhxxMv9EQS"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266316790@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "SvJ0pfY14PT0L0K6"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266127469@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "UugSVrCUftrz2Whz"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266521820@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "VuMzICbYu9cjcApV"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266128327@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "WWvvntsVz1EEOkAW"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264833606@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "XrfYIV8xic85ojAp"
+      },
+      {
+        "nome": "Mercedes Balistreri",
+        "email": "mercedes.balistreri@hotmail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "XtyZeOj93rmX79xJ"
+      },
+      {
+        "nome": "Camilo Tester",
+        "email": "usuario.qa1787266131148@mail.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "YAOw1e9jNdEuOFuq"
+      },
+      {
+        "nome": "Lorna Macejkovic",
+        "email": "lorna.macejkovic@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "YRqvV3QwWWO6d4Hd"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264778376@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Yww4cU97tbVxs1TW"
+      },
+      {
+        "nome": "Piper Ernser",
+        "email": "piper_ernser89@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "Zkv7axeXMKHky2bv"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252488919@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "aBCBYeCYdhcYx7lq"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266116677@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "aH7wkPH1MFIBoiTS"
+      },
+      {
+        "nome": "Luiz",
+        "email": "safado@qa.com.br",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "bWzrO5Qmkio3rzI1"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266513590@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "c1JccJqiNL0HJePL"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266615948@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "dvswN0Am8q3EJN0U"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266283003@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "eSgiFc1r0coRRQie"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266287203@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "fUgi0HBpumb7b14V"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787263644111@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "fmlv7wxy2vKRrgbL"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266131383@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "gYydVHGrZ36cOB6z"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266520629@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "grbkOlr3T2dZcFho"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266320175@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "hSufiLIppCJidv0N"
+      },
+      {
+        "nome": "Daniel Von",
+        "email": "daniel_von@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "false",
+        "_id": "hlghQCSQYjzD3tWU"
+      },
+      {
+        "nome": "Cliente Carrito",
+        "email": "user_1787256457734@prueba.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "ijHBwHkXWivzddBq"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266297168@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "itRG5SPuqlYJ6nFb"
+      },
+      {
+        "nome": "Cierra Auer",
+        "email": "alexandrea.rowe@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "j5tIVcLarxmOGf52"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266505306@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "kPv0eUy3LhhnysFa"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266618327@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "kQwM68UBHOi1X6I2"
+      },
+      {
+        "nome": "Damon Fahey",
+        "email": "damon_fahey@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "oJx9AfLazpQq8Idh"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266291536@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "opzh9JfctVtyo5kq"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252434636@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "pDZCed63cGiTgALv"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787263407608@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "qBg51wR9YJlYutGX"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266108612@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "qsZPN5HkH4oU1FDn"
+      },
+      {
+        "nome": "Queenie Hintz",
+        "email": "queenie.hintz@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "rj4xrFCKxS48XiVl"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266114372@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "sQsTXUgzLndtlP7x"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787252355043@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "sY3vQbwW0AgqCL91"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266302209@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "u5nEOFCf3n4a2WYR"
+      },
+      {
+        "nome": "Debra McClure",
+        "email": "debra_mcclure50@hotmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "uWhHL8VBy3lqbs1r"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266307528@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "vLc65lMbkbDaoYl1"
+      },
+      {
+        "nome": "Fulano da Silva",
+        "email": "usuario1787260899882@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "vSPxCzjtoaDLk9xU"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266123347@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "vTjMx4OVEP14Y0CB"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787263257322@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "vbO0YnTVCu3GYX6D"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266499623@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "viKcKGZKi0JFoJSw"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266518170@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "vzCSEZORoSInuvoi"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266299745@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "wI0Y2ioaVhl5n3v9"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266602221@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "wIgqo9XpKNDcScKA"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787265049190@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "wMIecaemeWEYmlO1"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266313835@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "wZ1ybjb1vUnNSVNG"
+      },
+      {
+        "nome": "Reford Admin Flow 007",
+        "email": "ref2-719562108@gmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "x7QiVYY9iuSzkCiV"
+      },
+      {
+        "nome": "Cliente Carrito",
+        "email": "user_1787257918305@prueba.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "xQz3jY5plu6DbDWE"
+      },
+      {
+        "nome": "Loyce Murazik-Franecki",
+        "email": "estella48@hotmail.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "xSw1uwyyaQesxnN3"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787264830381@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "yEK5SPsNNg6oCdTp"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266600745@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "z125Ku3rdZRwWTAo"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787266125125@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "zGughCnJIDajw9l8"
+      },
+      {
+        "nome": "Cliente ServeRest",
+        "email": "cliente_1787265053527@qa.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "zdP3elPjaAQk51sM"
+      },
+      {
+        "nome": "Jadon Heathcote",
+        "email": "jadon.heathcote89@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "zh3KZnilDeoyyMiC"
+      },
+      {
+        "nome": "Monique Haag",
+        "email": "monique.haag60@yahoo.com",
+        "password": "***MASKED***",
+        "administrador": "true",
+        "_id": "zzkRI6b1rZlCqyKR"
+      }
+    ]
+  }
+}

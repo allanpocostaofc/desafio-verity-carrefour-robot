@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "url": "https://serverest.dev/usuarios",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "186",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "administrador": "false",
+    "email": "qa.invalidc92befc548be482caee0907ee9f8282dexample.test",
+    "nome": "Usuario email sem arroba",
+    "password": "***MASKED***"
+  }
+}

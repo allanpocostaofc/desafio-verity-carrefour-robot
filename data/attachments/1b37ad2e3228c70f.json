@@ -1,0 +1,18 @@
+{
+  "method": "PUT",
+  "url": "https://serverest.dev/usuarios/myPeflaEV7GleMgc",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "200",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "administrador": "yes",
+    "email": "qa.invalid.admin-value+b4db0f17cea74d7fa92ff2cd8659bfef@qa.com",
+    "nome": "Usuario administrador malformado",
+    "password": "***MASKED***"
+  }
+}

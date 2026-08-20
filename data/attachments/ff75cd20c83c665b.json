@@ -1,0 +1,22 @@
+{
+  "status_code": 201,
+  "reason": "Created",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "4010dfbe5e11b7f17637ac288bcbe7e8",
+    "date": "Thu, 20 Aug 2026 23:06:35 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "82"
+  },
+  "body": {
+    "message": "Cadastro realizado com sucesso",
+    "_id": "ON1m1js8H54qS31x"
+  }
+}

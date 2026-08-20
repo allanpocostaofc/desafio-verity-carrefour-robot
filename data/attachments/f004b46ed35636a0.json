@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "https://serverest.dev/usuarios",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "171",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "email": "qa.invalid.administrador+3123d03ff52d40db9c92a53da5c9f802@qa.com",
+    "nome": "Usuario sem administrador",
+    "password": "***MASKED***"
+  }
+}

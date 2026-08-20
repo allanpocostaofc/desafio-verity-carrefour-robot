@@ -1,0 +1,12 @@
+{
+  "method": "DELETE",
+  "url": "https://serverest.dev/usuarios/ON1m1js8H54qS31x",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "0"
+  },
+  "body": null
+}

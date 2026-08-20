@@ -1,0 +1,21 @@
+{
+  "status_code": 400,
+  "reason": "Bad Request",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "b2a1ee6f21bebc66a64c862a9172e6f8;o=1",
+    "date": "Thu, 20 Aug 2026 23:08:30 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "50"
+  },
+  "body": {
+    "email": "email não pode ficar em branco"
+  }
+}

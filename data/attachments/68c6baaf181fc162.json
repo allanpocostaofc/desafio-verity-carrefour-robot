@@ -1,0 +1,17 @@
+{
+  "method": "PUT",
+  "url": "https://api-cloud.browserstack.com/app-automate/sessions/a47b246b37cfbb8a5230a9c53790387ccafa1f89.json",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "50",
+    "Content-Type": "application/json",
+    "Authorization": "***MASKED***"
+  },
+  "body": {
+    "status": "passed",
+    "reason": "Mobile.Navegacao"
+  }
+}

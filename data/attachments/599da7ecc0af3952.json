@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "85d98fe5e288cde4fe5f2704f9778ff0",
+    "date": "Thu, 20 Aug 2026 23:10:25 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "50"
+  },
+  "body": {
+    "message": "Registro alterado com sucesso"
+  }
+}

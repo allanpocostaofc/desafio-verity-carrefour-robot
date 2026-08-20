@@ -1,0 +1,21 @@
+{
+  "status_code": 401,
+  "reason": "Unauthorized",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "9adae628d4553104d02d670f7369fa00;o=1",
+    "date": "Thu, 20 Aug 2026 23:06:00 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "48"
+  },
+  "body": {
+    "message": "Email e/ou senha inválidos"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "https://serverest.dev/usuarios",
+  "headers": {
+    "User-Agent": "python-requests/2.34.2",
+    "Accept-Encoding": "gzip, deflate, zstd",
+    "Accept": "*/*",
+    "Connection": "keep-alive",
+    "Content-Length": "136",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "administrador": "false",
+    "email": "qa.invalid.partial+ecf2d113e8e14b26a8d6e0cd26b4f92b@qa.com",
+    "nome": "Usuario com payload parcial"
+  }
+}

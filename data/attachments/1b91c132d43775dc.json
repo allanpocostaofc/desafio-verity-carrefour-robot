@@ -1,0 +1,37 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "Cache-Control": "max-age=0, private, must-revalidate",
+    "Content-Type": "application/json; charset=utf-8",
+    "Date": "Thu, 20 Aug 2026 23:06:30 GMT",
+    "ETag": "W/\"6b13e05e4084e2263f4a69baf6cacb27\"",
+    "Server": "nginx",
+    "Status": "200 OK",
+    "Temp-Header": "9-2855186-465-1787267190.490-api.browserstack.com",
+    "Vary": "Origin",
+    "X-Powered-By": "Phusion Passenger",
+    "X-Request-Id": "a586c781-8254-4f95-9d2e-6ee2d9c562d6",
+    "X-Runtime": "0.102022",
+    "X-UA-Compatible": "IE=Edge,chrome=1",
+    "transfer-encoding": "chunked",
+    "Connection": "keep-alive"
+  },
+  "body": {
+    "automation_session": {
+      "hashed_id": "f0147b01a32f8ffc389b0756ddfaf5b3ddb34373",
+      "name": "Mobile.Formularios",
+      "status": "passed",
+      "os": "android",
+      "os_version": "13.0",
+      "browser": null,
+      "browser_version": "app",
+      "device": "Google Pixel 7",
+      "duration": null,
+      "reason": "Mobile.Formularios",
+      "build_name": "BUILD_INFO",
+      "project_name": "Carrefour Robot",
+      "build_hashed_id": "4f77b1ff68842ab7eca8a94aaa6f15cf9fbaf124"
+    }
+  }
+}

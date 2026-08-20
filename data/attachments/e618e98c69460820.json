@@ -1,0 +1,25 @@
+{
+  "status_code": 200,
+  "reason": "OK",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "x-dns-prefetch-control": "off",
+    "x-frame-options": "SAMEORIGIN",
+    "strict-transport-security": "max-age=15552000; includeSubDomains",
+    "x-download-options": "noopen",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "content-type": "application/json; charset=utf-8",
+    "x-cloud-trace-context": "c2491594c7e5caf9d8efb651b4eea4e0",
+    "date": "Thu, 20 Aug 2026 23:06:43 GMT",
+    "server": "Google Frontend",
+    "Content-Length": "229"
+  },
+  "body": {
+    "administrador": "false",
+    "email": "qa.serverest+a270a35130164d91ba846247a57b3133@qa.com",
+    "nome": "Usuario QA ServeRest",
+    "password": "***MASKED***",
+    "_id": "Tezdv8GkxjXagRkw"
+  }
+}
